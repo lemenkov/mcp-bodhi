@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """MCP server for Fedora Bodhi."""
+
 import argparse
+
 import httpx
 from fastmcp import FastMCP
-from .client import BodhiClient
 
+from .client import BodhiClient
 
 # Initialize FastMCP server
 mcp = FastMCP("Bodhi MCP Server")
@@ -49,7 +51,7 @@ async def list_updates(
         response += f"  Title: {update.get('title')}\n"
         response += f"  Status: {update.get('status')}\n"
         response += f"  Karma: {update.get('karma', 0)}\n"
-        if update.get('date_submitted'):
+        if update.get("date_submitted"):
             response += f"  Submitted: {update.get('date_submitted')}\n"
         response += "\n"
 
@@ -82,10 +84,10 @@ async def get_update(update_id: str) -> str:
     response += f"Karma: {update.get('karma', 0)}\n"
     response += f"Submitted: {update.get('date_submitted')}\n"
 
-    if update.get('notes'):
+    if update.get("notes"):
         response += f"\nNotes:\n{update.get('notes')}\n"
 
-    if update.get('bugs'):
+    if update.get("bugs"):
         response += f"\nBugs: {', '.join([str(b.get('bug_id')) for b in update.get('bugs', [])])}\n"
 
     return response
@@ -101,7 +103,7 @@ async def list_releases() -> str:
 
     for release in releases:
         response += f"**{release.get('name')}** - {release.get('state')}\n"
-        if release.get('long_name'):
+        if release.get("long_name"):
             response += f"  {release.get('long_name')}\n"
 
     return response
@@ -138,12 +140,13 @@ async def get_comments(update_id: str) -> str:
 def main():
     """Run the MCP server."""
     parser = argparse.ArgumentParser(description="Bodhi MCP Server")
-    parser.add_argument("--bodhi-server", default="https://bodhi.fedoraproject.org",
-                       help="Bodhi server URL")
-    parser.add_argument("--host", default="127.0.0.1",
-                       help="Host to listen on")
-    parser.add_argument("--port", type=int, default=8801,
-                       help="Port to listen on")
+    parser.add_argument(
+        "--bodhi-server",
+        default="https://bodhi.fedoraproject.org",
+        help="Bodhi server URL",
+    )
+    parser.add_argument("--host", default="127.0.0.1", help="Host to listen on")
+    parser.add_argument("--port", type=int, default=8801, help="Port to listen on")
     args = parser.parse_args()
 
     global bodhi_client

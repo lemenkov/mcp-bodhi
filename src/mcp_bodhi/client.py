@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """Bodhi REST API client."""
+
+from typing import Any
+
 import httpx
-from typing import Optional, Dict, Any, List
 
 
 class BodhiClient:
@@ -15,13 +17,13 @@ class BodhiClient:
 
     async def get_updates(
         self,
-        user: Optional[str] = None,
-        packages: Optional[str] = None,
-        status: Optional[str] = None,
-        releases: Optional[str] = None,
+        user: str | None = None,
+        packages: str | None = None,
+        status: str | None = None,
+        releases: str | None = None,
         rows_per_page: int = 20,
         page: int = 1,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Query updates from Bodhi.
 
@@ -66,7 +68,7 @@ class BodhiClient:
             response.raise_for_status()
             return response.json()
 
-    async def get_update(self, update_id: str) -> Dict[str, Any]:
+    async def get_update(self, update_id: str) -> dict[str, Any]:
         """
         Get details for a specific update.
 
@@ -84,7 +86,7 @@ class BodhiClient:
             response.raise_for_status()
             return response.json()
 
-    async def get_releases(self) -> Dict[str, Any]:
+    async def get_releases(self) -> dict[str, Any]:
         """
         Get list of Fedora releases.
 
@@ -99,7 +101,7 @@ class BodhiClient:
             response.raise_for_status()
             return response.json()
 
-    async def get_comments(self, update_id: str) -> Dict[str, Any]:
+    async def get_comments(self, update_id: str) -> dict[str, Any]:
         """
         Get comments for a specific update.
 
