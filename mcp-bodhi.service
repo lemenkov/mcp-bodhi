@@ -9,10 +9,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 DynamicUser=yes
-WorkingDirectory=/opt/mcp-servers/bodhi
-Environment="PYTHONPATH=/opt/mcp-servers/bodhi/src"
-ExecStart=/usr/bin/python3 -m mcp_bodhi.server \
-  --bodhi-server https://bodhi.fedoraproject.org
+ExecStart=/usr/bin/mcp-bodhi
 Restart=always
 RestartSec=3
 
@@ -32,9 +29,6 @@ MemoryDenyWriteExecute=yes
 RestrictAddressFamilies=AF_INET AF_INET6
 SystemCallFilter=@system-service
 SystemCallErrorNumber=EPERM
-
-# Read-only filesystem
-ReadOnlyPaths=/opt/mcp-servers/bodhi
 
 [Install]
 WantedBy=multi-user.target
