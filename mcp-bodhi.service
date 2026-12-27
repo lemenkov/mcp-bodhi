@@ -10,7 +10,8 @@ Wants=network-online.target
 Type=simple
 DynamicUser=yes
 WorkingDirectory=/opt/mcp-servers/bodhi
-ExecStart=/opt/mcp-servers/bodhi/venv/bin/mcp-bodhi \
+Environment="PYTHONPATH=/opt/mcp-servers/bodhi/src"
+ExecStart=/usr/bin/python3 -m mcp_bodhi.server \
   --bodhi-server https://bodhi.fedoraproject.org
 Restart=always
 RestartSec=3
